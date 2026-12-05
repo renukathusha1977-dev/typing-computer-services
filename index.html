@@ -1,147 +1,722 @@
 <!DOCTYPE html>
 <html lang="si">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing & Computer Services</title>
-  <style>
-    * { box-sizing: border-box; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f0f6ff;
-      color: #17345c;
-      line-height: 1.7;
-    }
+<title>Typing & Computer Services</title>
 
-    header {
-      background: #073b78;
-      color: white;
-      text-align: center;
-      padding: 42px 18px;
-    }
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
 
-    header h1 { margin: 0; font-size: 32px; }
-    header p { margin-bottom: 24px; }
+:root {
+  --navy:#052454;
+  --blue:#087cf0;
+  --cyan:#24dafa;
+  --light:#f1f7ff;
+}
 
-    .button {
-      display: inline-block;
-      background: #ffd34e;
-      color: #12345a;
-      padding: 11px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+body {
+ 
+  font-family:Arial,sans-serif;
+  background:var(--light);
+  color:#17345c;
+  line-height:1.7;
+}
 
-    main {
-      max-width: 900px;
-      margin: auto;
-      padding: 24px 16px;
-    }
+/* TOP BAR */
+.topbar {
+  background:#031a3d;
+  color:white;
+  padding:9px 6%;
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  font-size:13px;
+}
 
-    h2 { color: #0753a0; }
+/* NAVBAR */
+nav {
+  background:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:15px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 4px 18px #001b4015;
+}
 
-    .services {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
+.logo {
+  font-size:20px;
+  font-weight:900;
+  color:var(--navy);
+  line-height:1.2;
+}
 
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 14px;
-      box-shadow: 0 3px 12px #16365c12;
-    }
+.logo span {
+  color:var(--blue);
+}
 
-    .card h3 { margin-top: 0; }
+.links {
+  display:flex;
+  gap:19px;
+  align-items:center;
+  flex-wrap:wrap;
+}
 
-    .contact {
-      background: #dcecff;
-      text-align: center;
-      padding: 25px;
-      border-radius: 14px;
-      margin-top: 28px;
-    }
+.links a {
+  color:#17345c;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:bold;
+}
 
-    footer {
-      text-align: center;
-      background: #073b78;
-      color: white;
-      padding: 18px;
-      margin-top: 25px;
-    }
-  </style>
+.links a:hover {
+  color:var(--blue);
+}
+
+.nav-btn {
+  background:var(--navy);
+  color:white !important;
+  padding:10px 17px;
+  border-radius:25px;
+}
+
+/* HERO */
+.hero {
+  background:
+    radial-gradient(circle at 85% 15%,#087cf0,transparent 40%),
+    linear-gradient(120deg,#03183c,#0755a5);
+  color:white;
+  padding:75px 7%;
+  min-height:490px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:35px;
+}
+
+.hero small {
+  color:#53e7ff;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(36px,5vw,60px);
+  line-height:1.15;
+  margin:17px 0;
+}
+
+.hero h1 span {
+  color:var(--cyan);
+}
+
+.hero p {
+  color:#e0edff;
+  margin:12px 0;
+}
+
+.primary-btn {
+  display:inline-block;
+  margin-top:20px;
+  padding:13px 24px;
+  background:linear-gradient(90deg,#25dcf5,#1685ff);
+  color:#052454;
+  text-decoration:none;
+  font-weight:bold;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.primary-btn:hover {
+  transform:translateY(-5px);
+}
+
+/* COMPUTER DESIGN */
+.computer {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:300px;
+}
+
+.monitor {
+  width:90%;
+  max-width:420px;
+  height:245px;
+  background:#07152e;
+  border:9px solid #263e61;
+  border-radius:15px;
+  box-shadow:0 0 35px #25dafa55;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.screen {
+  width:100%;
+  height:100%;
+  background:linear-gradient(135deg,#00b7e9,#0752ba,#061d52);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.screen h2 {
+  font-size:28px;
+}
+
+.screen p {
+  font-size:13px;
+}
+
+.monitor:after {
+  content:"";
+  position:absolute;
+  width:85px;
+  height:45px;
+  background:#263e61;
+  bottom:-50px;
+  clip-path:polygon(35% 0,65% 0,85% 100%,15% 100%);
+}
+
+.monitor:before {
+  content:"";
+  position:absolute;
+  width:140px;
+  height:9px;
+  background:#263e61;
+  bottom:-57px;
+  border-radius:10px;
+}
+
+/* FEATURE BAR */
+.features {
+  background:#062d68;
+  color:white;
+  padding:22px 5%;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  text-align:center;
+  gap:12px;
+}
+
+/* COMMON */
+.container {
+  max-width:1150px;
+  margin:auto;
+  padding:70px 20px;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:35px;
+}
+
+.heading small {
+  color:var(--blue);
+  font-weight:bold;
+  letter-spacing:2px;
+}
+
+.heading h2 {
+  font-size:34px;
+  color:var(--navy);
+  margin:8px 0;
+}
+
+.heading p {
+  color:#72839b;
+}
+
+/* SERVICES */
+.services {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+
+.card {
+  background:white;
+  border-radius:17px;
+  padding:24px 18px;
+ box-shadow:0 8px 25px rgba(5,36,84,0.15);
+  border:1px solid #dceaff;
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-8px);
+  border-color:var(--cyan);
+}
+
+.icon {
+  width:60px;
+  height:60px;
+  background:#e5f3ff;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.card h3 {
+  color:#0753a0;
+  margin-bottom:8px;
+}
+
+.card p {
+  color:#718096;
+  font-size:14px;
+}
+
+/* PREMIUM IMAGE GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.gallery-item {
+  background: white;
+  padding: 12px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #0002;
+}
+
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.gallery-item h3 {
+  color: #0753a0;
+  padding: 10px;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+  transition: .4s;
+}
+
+/* ABOUT */
+.about {
+  background:white;
+  border-radius:20px;
+  padding:40px;
+  text-align:center;
+  box-shadow:0 7px 25px #06275a10;
+}
+
+.about p {
+  color:#65758c;
+  margin-top:12px;
+}
+
+/* WHY US */
+.why {
+  background:linear-gradient(120deg,#061c42,#0755aa);
+  color:white;
+  border-radius:22px;
+  padding:40px 20px;
+  text-align:center;
+}
+
+.why h2 {
+  margin-bottom:25px;
+  font-size:30px;
+}
+
+.why-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.why-grid b {
+  display:block;
+  color:#42e4ff;
+  font-size:25px;
+}
+
+/* CONTACT */
+.contact {
+  background:white;
+  padding:40px 20px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 7px 25px #06275a10;
+}
+
+.contact p {
+  color:#718096;
+  margin:10px;
+}
+
+.contact-btn {
+  display:inline-block;
+  margin:12px 5px;
+  padding:13px 24px;
+  background:var(--blue);
+  color:white;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.whatsapp-btn {
+  background:#19b963;
+}
+
+/* FOOTER */
+footer {
+  background:#031a3d;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+}
+
+footer p {
+  color:#b9cde7;
+  font-size:14px;
+  margin-top:8px;
+}
+
+/* FLOATING WHATSAPP */
+.float-wa {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:#20c96b;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  text-decoration:none;
+  z-index:200;
+  box-shadow:0 5px 20px #0004;
+}
+
+/* MOBILE */
+@media(max-width:850px) {
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .services {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .features,
+  .why-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:550px) {
+  nav {
+    justify-content:center;
+    text-align:center;
+  }
+
+  .links {
+    justify-content:center;
+    gap:12px;
+  }
+
+  .links a {
+    font-size:12px;
+  }
+
+  .services,
+  .gallery {
+    grid-template-columns:1fr;
+  }
+
+  .hero {
+    padding:55px 18px 75px;
+  }
+
+  .monitor {
+    height:190px;
+  }
+
+  .heading h2 {
+    font-size:27px;
+  }
+
+  .about {
+    padding:25px 15px;
+  }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <h1>Typing & Computer Services</h1>
-    <p>ඔබගේ පරිගණක වැඩ සඳහා විශ්වාසදායක සහායක්!</p>
-    <p>Typing • Documents • Computer Skills</p>
-    <a class="button" href="#services">අපගේ සේවා බලන්න</a>
-  </header>
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>💻 Your Digital Partner</span>
+  <span>Welcome to Typing & Computer Services</span>
+</div>
 
-  <main>
-    <section>
-      <h2>අප ගැන | About Us</h2>
-      <p>
-        ඔබට සිංහල සහ ඉංග්‍රීසි Typing,
-        ලේඛන සකස් කිරීම සහ සරල පරිගණක
-        වැඩ සඳහා සහාය ලබාගත හැකියි.
-      </p>
-      <p>
-        We aim to provide helpful typing and
-        basic computer document services.
-      </p>
-    </section>
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">
+    💻 TYPING & COMPUTER
+    <span>SERVICES</span>
+  </div>
 
-    <section id="services">
-      <h2>අපගේ සේවා | Our Services</h2>
-      <div class="services">
-        <div class="card">
-          <h3>⌨️ Typing</h3>
-          <p>සිංහල සහ ඉංග්‍රීසි ලේඛන ටයිප් කිරීම.</p>
-          <p>Sinhala and English typing.</p>
-        </div>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact" class="nav-btn">Contact Us</a>
+  </div>
+</nav>
 
-        <div class="card">
-          <h3>📝 Microsoft Word</h3>
-          <p>ලිපි සහ ලේඛන සකස් කිරීම.</p>
-          <p>Document formatting.</p>
-        </div>
+<!-- HERO -->
+<header class="hero" id="home">
 
-        <div class="card">
-          <h3>📊 Excel</h3>
-          <p>සරල වගු සහ දත්ත ඇතුළත් කිරීම.</p>
-          <p>Basic spreadsheets and data entry.</p>
-        </div>
+  <div>
+    <small>WELCOME TO OUR BUSINESS</small>
 
-        <div class="card">
-          <h3>🎨 Social Media Posts</h3>
-          <p>සරල සමාජ මාධ්‍ය පෝස්ට් නිර්මාණය.</p>
-          <p>Basic social media post designs.</p>
-        </div>
+    <h1>
+      Typing & Computer
+      <span>Services</span>
+    </h1>
+
+    <p><strong>Your Digital Work, Made Easy.</strong></p>
+
+    <p>
+      ඔබගේ සිංහල හා ඉංග්‍රීසි Typing,
+      ලේඛන සහ පරිගණක කටයුතු සඳහා
+      විශ්වාසදායක සහායක්.
+    </p>
+
+    <p>⌨️ Typing | 📄 Documents | 🎨 Design</p>
+
+    <a href="#services" class="primary-btn">
+      Explore Our Services →
+    </a>
+  </div>
+
+  <div class="computer">
+    <div class="monitor">
+      <div class="screen">
+        <h2>WELCOME</h2>
+        <p>Typing & Computer Services</p>
+        <p>YOUR DIGITAL PARTNER</p>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <section class="contact" id="contact">
-      <h2>අප හා සම්බන්ධ වන්න | Contact Us</h2>
-      <p>ඔබගේ වැඩ පිළිබඳ විස්තර අපට එවන්න.</p>
-      <p>Message us to discuss your requirements.</p>
-      <a class="button" href="mailto:YOUR_EMAIL@example.com">
-        Email Us
-      </a>
-      <p>මිල ගණන් වැඩේ අනුව එකඟ කරගත හැකියි.</p>
-    </section>
-  </main>
+</header>
 
-  <footer>
-    <p>© 2026 Typing & Computer Services</p>
-    <p>Thank you for your support! ❤️</p>
-  </footer>
+<!-- FEATURES -->
+<div class="features">
+  <div>🛡️<br>Reliable Service</div>
+  <div>⚡<br>Fast Delivery</div>
+  <div>🤝<br>Fair Pricing</div>
+  <div>💻<br>Computer Support</div>
+</div>
+
+<!-- SERVICES -->
+<section class="container" id="services">
+
+  <div class="heading">
+    <small>WHAT WE OFFER</small>
+    <h2>Our Services</h2>
+    <p>Professional Services for Your Needs</p>
+  </div>
+
+  <div class="services">
+
+    <div class="card">
+      <div class="icon">⌨️</div>
+      <h3>Typing Services</h3>
+      <p>සිංහල හා ඉංග්‍රීසි ලේඛන ටයිප් කිරීම.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📄</div>
+      <h3>Microsoft Word</h3>
+      <p>ලිපි සහ ලේඛන සකස් කිරීම.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📊</div>
+      <h3>Microsoft Excel</h3>
+      <p>දත්ත සහ වගු සකස් කිරීම.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎨</div>
+      <h3>Graphic Design</h3>
+      <p>Social Media Posts නිර්මාණය.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="gallery">
+
+  <div class="heading">
+    <small>OUR WORK</small>
+    <h2>Our Gallery</h2>
+    <p>Explore Our Digital Services</p>
+  </div>
+
+  <div class="gallery">
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085"
+      alt="Computer Services">
+      <h3>Computer Services</h3>
+      <p>Professional Computer Work</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a"
+      alt="Typing Services">
+      <h3>Typing Services</h3>
+      <p>Sinhala & English Typing</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab"
+      alt="Graphic Design">
+      <h3>Graphic Design</h3>
+      <p>Creative Social Media Designs</p>
+    </div>
+
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f"
+      alt="Excel Services">
+      <h3>Excel Services</h3>
+      <p>Data Entry & Spreadsheets</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="container" id="about">
+
+  <div class="heading">
+    <small>ABOUT OUR BUSINESS</small>
+    <h2>About Us</h2>
+  </div>
+
+  <div class="about">
+    <h2>Typing & Computer Services</h2>
+
+    <p>
+      ඔබගේ පරිගණක සහ ලේඛන කටයුතු
+      පහසු කරගැනීමට අපෙන් සහාය ලබාගන්න.
+    </p>
+
+    <p>
+      We aim to provide helpful typing
+      and basic computer document services.
+    </p>
+  </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="container">
+
+  <div class="why">
+    <h2>Why Choose Us?</h2>
+
+    <div class="why-grid">
+      <div><b>01</b>Reliable Service</div>
+      <div><b>02</b>Language Support</div>
+      <div><b>03</b>Fair Pricing</div>
+      <div><b>04</b>Customer Care</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="container" id="contact">
+
+  <div class="heading">
+    <small>GET IN TOUCH</small>
+    <h2>Contact Us</h2>
+    <p>ඔබගේ අවශ්‍යතාව අපට දන්වන්න.</p>
+  </div>
+
+  <div class="contact">
+    <h2>Let's Work Together!</h2>
+
+    <p>
+      ඔබගේ වැඩ පිළිබඳ විස්තර අපට එවන්න.
+    </p>
+
+    <a class="contact-btn"
+       href="mailto:YOUR_EMAIL@example.com">
+       📧 Email Us
+    </a>
+
+    <a class="contact-btn whatsapp-btn"
+       href="https://wa.me/94XXXXXXXXX"
+       target="_blank"
+       rel="noopener">
+       ☎ WhatsApp Us
+    </a>
+
+    <p>මිල ගණන් වැඩේ අනුව එකඟ කරගත හැකියි.</p>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <h2>💻 Typing & Computer Services</h2>
+
+  <p>Your Digital Work, Made Easy.</p>
+
+  <p>Typing • Documents • Computer Skills • Design</p>
+
+  <p>© 2026 All Rights Reserved.</p>
+
+  <p>Thank You For Visiting! 💙</p>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="float-wa"
+   href="https://wa.me/94XXXXXXXXX"
+   target="_blank"
+   rel="noopener"
+   aria-label="WhatsApp">
+   ☎
+</a>
 
 </body>
 </html>
