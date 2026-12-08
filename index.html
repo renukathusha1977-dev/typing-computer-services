@@ -471,10 +471,81 @@ footer p {
     padding:25px 15px;
   }
 }
+/* CHRISTMAS DECORATION 2026 */
+
+.christmas-banner {
+  background: linear-gradient(90deg,#b80024,#08783b,#b80024);
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 15px #0002;
+}
+
+.christmas-lights {
+  height: 22px;
+  background:
+    radial-gradient(circle,#ff3030 5px,transparent 6px)
+      0 0 / 55px 22px,
+    radial-gradient(circle,#ffd700 5px,transparent 6px)
+      18px 0 / 55px 22px,
+    radial-gradient(circle,#20c96b 5px,transparent 6px)
+      36px 0 / 55px 22px;
+}
+
+.christmas-snow {
+  position: fixed;
+  top: -20px;
+  color: #35aaff;
+  pointer-events: none;
+  z-index: 999;
+  animation: christmas-fall linear infinite;
+}
+
+@keyframes christmas-fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.christmas-banner span {
+  margin: 0 7px;
+}
+/* SANTA SLEIGH ANIMATION */
+.santa-sleigh {
+    position: fixed;
+    top: 115px;
+    left: 0;
+    z-index: 9999;
+    font-size: 42px;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: santaFly 14s linear infinite;
+}
+
+@keyframes santaFly {
+    0% {
+        transform: translateX(-250px);
+    }
+    100% {
+        transform: translateX(calc(100vw + 250px));
+    }
+}
 </style>
 </head>
 
 <body>
+
+</div>
+<!-- CHRISTMAS DECORATION -->
+<div class="christmas-lights"></div>
+
+<div class="christmas-banner">
+  🎄 <span>MERRY CHRISTMAS 2026</span> 🎅
+  <br>
+  ✨ Wishing You Joy & Happiness ✨
+</div>
 
 <!-- TOP BAR -->
 <div class="topbar">
@@ -718,5 +789,24 @@ footer p {
    ☎
 </a>
 
+<script>
+  // Christmas snow code
+</script>
+
+<script>
+for (let i = 0; i < 60; i++) {
+  const snow = document.createElement("div");
+
+  snow.className = "christmas-snow";
+  snow.textContent = "❄";
+
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (12 + Math.random() * 18) + "px";
+  snow.style.animationDuration = (4 + Math.random() * 6) + "s";
+  snow.style.animationDelay = Math.random() * 5 + "s";
+
+  document.body.appendChild(snow);
+}
+</script>
 </body>
 </html>
