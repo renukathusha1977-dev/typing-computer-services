@@ -4,445 +4,508 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071a35">
+<meta name="theme-color" content="#07172e">
+
 <title>Typing & Computer Services</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet">
-
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
 body{
- font-family:Inter,'Noto Sans Sinhala',sans-serif;
- background:#f5f9fd;color:#17243a;overflow-x:hidden
+ font-family:Arial,sans-serif;
+ background:#07172e;
+ color:white;
+ overflow-x:hidden;
 }
-#snow{
- position:fixed;inset:0;
- width:100%;height:100%;
- pointer-events:none;z-index:100
-}
+
+/* HEADER */
+
 header{
- background:#071a35;color:white;padding:18px 7%;
- display:flex;justify-content:space-between;
- align-items:center;flex-wrap:wrap;gap:15px;
- position:sticky;top:0;z-index:50;
- border-bottom:2px solid #d9b65b
+ background:rgba(5,18,38,.96);
+ padding:20px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:100;
+ border-bottom:1px solid #24618a;
 }
-.logo{font-size:19px;font-weight:800;color:white}
-.logo span{color:#43d5f1}
-nav{display:flex;gap:18px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:13px}
-nav a:hover{color:#e8c66c}
-.btn{
- display:inline-block;padding:13px 25px;
- border-radius:30px;background:#e2c05f;
- color:#071a35;text-decoration:none;
- font-weight:800;margin-top:18px
+
+.logo{
+ font-size:21px;
+ font-weight:bold;
+ color:#64d9ff;
 }
+
+nav a{
+ color:white;
+ text-decoration:none;
+ margin-left:16px;
+ font-size:14px;
+ transition:.3s;
+}
+
+nav a:hover{
+ color:#64d9ff;
+}
+
+/* HERO BACKGROUND */
+
 .hero{
- min-height:470px;padding:80px 8%;
- display:flex;align-items:center;color:white;
- background:linear-gradient(90deg,rgba(4,16,37,.94),rgba(4,16,37,.5)),
- url('https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=1600&q=85') center/cover
+ min-height:620px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:60px 20px;
+
+ background:
+ linear-gradient(
+ rgba(3,12,28,.65),
+ rgba(3,12,28,.82)
+ ),
+ url("https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=1920");
+
+ background-size:cover;
+ background-position:center;
+ background-repeat:no-repeat;
 }
-.hero-content{max-width:650px}
-.hero h1{font-size:clamp(32px,6vw,55px);margin-bottom:20px}
-.hero p{line-height:1.9;font-size:16px}
-.trust{
- background:#071a35;color:white;padding:22px;
- display:flex;justify-content:center;gap:35px;
- flex-wrap:wrap;text-align:center
+
+.hero h1{
+ font-size:clamp(32px,6vw,58px);
+ margin-bottom:20px;
+ text-shadow:0 3px 15px #000;
 }
-section{padding:65px 7%}
-.heading{text-align:center;margin-bottom:35px}
-.heading h2{font-size:30px;color:#071a35;margin-bottom:10px}
-.heading p{color:#66758a}
-.christmas{
- background:radial-gradient(circle at top,#193e65,#071a35 72%);
- color:white;text-align:center;position:relative;
- overflow:hidden;min-height:720px;padding-top:55px
+
+.hero h1 span{
+ color:#64d9ff;
 }
-.christmas h2{color:#f5d77e;font-size:32px}
-.christmas>p{color:#e2eaf5;margin-top:10px}
-.lights{
- position:absolute;top:15px;left:0;width:100%;
- font-size:23px;letter-spacing:14px;color:#ffdc6a;
- text-shadow:0 0 15px gold;
- animation:blink 1.5s infinite alternate
+
+.hero p{
+ font-size:18px;
+ line-height:1.8;
+ max-width:700px;
+ margin:auto;
+ color:#e3f5ff;
 }
-@keyframes blink{to{opacity:.45}}
-.tree-stage{
- width:300px;height:430px;margin:30px auto 0;
- perspective:850px;position:relative
+
+/* BUTTON */
+
+.btn{
+ display:inline-block;
+ background:#21c5e9;
+ color:#06182b;
+ padding:14px 28px;
+ border-radius:30px;
+ text-decoration:none;
+ font-weight:bold;
+ margin-top:25px;
+ transition:.3s;
 }
-.tree-3d{
- position:absolute;width:100%;height:100%;
- transform-style:preserve-3d;
- animation:rotateTree 15s linear infinite
+
+.btn:hover{
+ background:white;
+ transform:translateY(-5px);
+ box-shadow:0 5px 25px #21c5e977;
 }
-@keyframes rotateTree{
- from{transform:rotateY(0deg)}
- to{transform:rotateY(360deg)}
+
+/* SECTIONS */
+
+section{
+ padding:75px 7%;
 }
-.branch{
- position:absolute;left:50%;
- transform:translateX(-50%);
- width:0;height:0;
- border-left:var(--w) solid transparent;
- border-right:var(--w) solid transparent;
- border-bottom:var(--h) solid #08764d;
- filter:drop-shadow(0 8px 5px #001b13)
+
+.heading{
+ text-align:center;
+ font-size:34px;
+ color:#64d9ff;
+ margin-bottom:40px;
 }
-.one{--w:75px;--h:115px;top:35px}
-.two{--w:105px;--h:140px;top:100px;border-bottom-color:#086641}
-.three{--w:135px;--h:160px;top:175px;border-bottom-color:#075536}
-.four{--w:165px;--h:170px;top:245px;border-bottom-color:#06472f}
-.star{
- position:absolute;top:0;left:50%;
- transform:translateX(-50%);
- color:#ffdf62;font-size:48px;
- text-shadow:0 0 15px gold,0 0 35px gold;
- animation:starGlow 1.3s infinite alternate;z-index:4
-}
-@keyframes starGlow{
- to{opacity:.5;transform:translateX(-50%) scale(.8)}
-}
-.bauble{
- position:absolute;width:15px;height:15px;
- border-radius:50%;background:#e52f43;
- box-shadow:0 0 12px currentColor;z-index:5
-}
-.b1{top:120px;left:105px}
-.b2{top:180px;left:185px;background:gold}
-.b3{top:230px;left:75px;background:#37d7ed}
-.b4{top:275px;left:205px;background:#e52f43}
-.b5{top:320px;left:120px;background:gold}
-.b6{top:150px;left:140px;background:#e52f43}
-.garland{
- position:absolute;left:50%;width:230px;height:240px;
- transform:translateX(-50%);top:115px;z-index:3;
- border-bottom:4px dotted #f5d77e;border-radius:50%
-}
-.trunk{
- position:absolute;top:380px;left:50%;
- transform:translateX(-50%);
- width:40px;height:55px;background:#80502c;
- border-radius:4px
-}
-.gift{
- position:absolute;width:65px;height:55px;
- bottom:5px;background:#bd2337;border-radius:5px;
- box-shadow:0 5px 10px #0005
-}
-.gift:before{
- content:"";position:absolute;left:27px;top:0;
- width:10px;height:100%;background:#f4d36c
-}
-.gift:after{
- content:"";position:absolute;top:0;left:0;
- width:100%;height:8px;background:#f4d36c
-}
-.gift.g2{left:5px;background:#d6a83d}
-.gift.g3{right:5px;background:#a32644}
-.gift.g4{
- left:50%;transform:translateX(-50%);
- bottom:-12px;background:#1a8b68
-}
-.decor{
- position:absolute;font-size:35px;
- animation:float 3s ease-in-out infinite alternate
-}
-@keyframes float{
- to{transform:translateY(-13px) rotate(10deg)}
-}
-.d1{left:9%;top:25%}
-.d2{right:10%;top:22%}
-.d3{left:13%;bottom:20%}
-.d4{right:12%;bottom:18%}
-.bells{font-size:40px;margin:10px}
-.candles{font-size:30px;margin-top:20px}
-.services,.why-grid,.gallery{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
- gap:22px
-}
-.service,.why-card{
- background:white;padding:28px;border-radius:15px;
- box-shadow:0 5px 20px #071a3510;text-align:center
-}
-.service .emoji{font-size:38px}
-.service h3{margin:15px 0;color:#071a35}
-.service p,.why-card p{
- color:#68758a;line-height:1.7;font-size:14px
-}
+
+/* ABOUT */
+
 .about{
+ max-width:850px;
+ margin:auto;
+ text-align:center;
+ line-height:2;
+ color:#d8e9f5;
+ font-size:17px;
+}
+
+/* SERVICES */
+
+.services{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
- gap:35px;align-items:center
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:24px;
 }
-.about img{width:100%;border-radius:18px}
-.about p{line-height:2;color:#64738a;margin-top:15px}
+
+.service-card{
+ background:linear-gradient(145deg,#102d4c,#091c34);
+ border:1px solid #245276;
+ padding:35px 22px;
+ text-align:center;
+ border-radius:20px;
+ transition:.4s;
+}
+
+.service-card:hover{
+ transform:translateY(-10px);
+ border-color:#64d9ff;
+ box-shadow:0 10px 30px #00bfff25;
+}
+
+.emoji{
+ font-size:45px;
+ margin-bottom:20px;
+}
+
+.service-card h3{
+ color:#64d9ff;
+ margin-bottom:15px;
+}
+
+.service-card p{
+ color:#d0e1ed;
+ line-height:1.8;
+}
+
+/* GALLERY */
+
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+
 .gallery img{
- width:100%;height:190px;object-fit:cover;
- border-radius:12px;transition:.3s
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border-radius:18px;
+ border:2px solid #245276;
+ transition:.4s;
 }
-.gallery img:hover{transform:scale(1.04)}
+
+.gallery img:hover{
+ transform:scale(1.04);
+ border-color:#64d9ff;
+}
+
+/* CONTACT */
+
 .contact{
- background:#071a35;color:white;text-align:center
+ text-align:center;
+ background:linear-gradient(120deg,#102e50,#075b79);
+ border-radius:25px;
+ padding:50px 20px;
 }
-.contact h2{color:#f5d77e;margin-bottom:15px}
+
+.contact p{
+ line-height:2;
+ color:#e2f5ff;
+}
+
+/* FOOTER */
+
 footer{
- background:#041024;color:#aebed1;
- text-align:center;padding:25px;font-size:13px;
- line-height:1.8
+ background:#030d1c;
+ text-align:center;
+ padding:30px 10px;
+ color:#a8c7dd;
+ line-height:2;
 }
+
+/* EMAIL FLOATING BUTTON */
+
+.email-button{
+ position:fixed;
+ bottom:22px;
+ right:20px;
+ background:#21c5e9;
+ color:#06182b;
+ padding:15px 20px;
+ border-radius:40px;
+ text-decoration:none;
+ font-weight:bold;
+ z-index:200;
+ box-shadow:0 4px 20px #0008;
+}
+
+/* SNOW */
+
+.snow{
+ position:fixed;
+ top:-25px;
+ color:white;
+ pointer-events:none;
+ z-index:150;
+ animation:fall linear infinite;
+ text-shadow:0 0 8px white;
+}
+
+@keyframes fall{
+ to{
+  transform:translateY(110vh) rotate(360deg);
+ }
+}
+
+/* MOBILE */
+
 @media(max-width:600px){
- header{justify-content:center}
- nav{justify-content:center}
- .hero{padding:65px 7%}
- .christmas{min-height:690px}
- .tree-stage{transform:scale(.9);transform-origin:top center}
+
+ header{
+  flex-direction:column;
+  gap:15px;
+ }
+
+ nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+ }
+
+ nav a{
+  margin:0;
+ }
+
+ section{
+  padding:55px 5%;
+ }
+
+ .hero{
+  min-height:500px;
+  background-position:center;
+ }
+
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="snow"></canvas>
+<!-- HEADER -->
 
 <header>
- <div class="logo">Typing <span>&</span> Computer Services</div>
+
+ <div class="logo">
+  ✦ ADIP SERVICES
+ </div>
+
  <nav>
   <a href="#home">Home</a>
-  <a href="#services">Services</a>
   <a href="#about">About</a>
+  <a href="#services">Services</a>
   <a href="#gallery">Gallery</a>
   <a href="#contact">Contact</a>
  </nav>
+
 </header>
 
+<!-- HOME -->
+
 <div class="hero" id="home">
- <div class="hero-content">
-  <h1>Your Work.<br>Our Commitment.</h1>
-  <p>ඔබගේ සියලුම Typing, Document Formatting, Graphic Design සහ Computer සේවාවන් විශ්වාසයෙන් හා ගුණාත්මකව ලබාගන්න.</p>
-  <a class="btn" href="#services">Explore Services</a>
+
+ <div>
+
+  <h1>
+   Welcome to<br>
+   <span>Typing & Computer Services</span>
+  </h1>
+
+  <p>
+   ඔබගේ සියලුම Typing සහ Computer සේවාවන්
+   පහසුවෙන් සහ විශ්වාසයෙන් ලබාගන්න.
+   අපගේ සේවාවන් සමඟ ඔබගේ වැඩ කටයුතු
+   වඩාත් පහසු කරගන්න.
+  </p>
+
+  <a href="#services" class="btn">
+   Explore Services ✦
+  </a>
+
  </div>
+
 </div>
 
-<div class="trust">
- <div>❄️ Quality Service</div>
- <div>⭐ Professional Work</div>
- <div>🎄 Christmas Special</div>
- <div>💙 Customer Care</div>
-</div>
-
-<section class="christmas" id="christmas">
- <div class="lights">✨ ✨ ✨ ✨ ✨ ✨ ✨</div>
- <div class="decor d1">🔔</div>
- <div class="decor d2">❄️</div>
- <div class="decor d3">🎀</div>
- <div class="decor d4">⭐</div>
-
- <div class="bells">🔔 🎄 🔔</div>
- <h2>Merry Christmas!</h2>
- <p>සාමය සතුට පිරි සුබ නත්තලක් වේවා!</p>
-
- <div class="tree-stage">
-  <div class="tree-3d">
-   <div class="star">★</div>
-   <div class="branch one"></div>
-   <div class="branch two"></div>
-   <div class="branch three"></div>
-   <div class="branch four"></div>
-   <div class="garland"></div>
-   <div class="bauble b1"></div>
-   <div class="bauble b2"></div>
-   <div class="bauble b3"></div>
-   <div class="bauble b4"></div>
-   <div class="bauble b5"></div>
-   <div class="bauble b6"></div>
-   <div class="trunk"></div>
-  </div>
-
-  <div class="gift g2"></div>
-  <div class="gift g3"></div>
-  <div class="gift g4"></div>
- </div>
-
- <div class="candles">🕯️ 🕯️ 🕯️</div>
- <p style="margin-top:20px;color:#f5d77e">
-  ✨ Let the Christmas Magic Begin ✨
- </p>
-</section>
-
-<section id="services">
- <div class="heading">
-  <h2>Our Services</h2>
-  <p>ඔබට අවශ්‍ය සියලුම පරිගණක සේවාවන්</p>
- </div>
-
- <div class="services">
-  <div class="service">
-   <div class="emoji">⌨️</div>
-   <h3>Typing Services</h3>
-   <p>Sinhala සහ English Typing සේවාවන්.</p>
-  </div>
-
-  <div class="service">
-   <div class="emoji">📄</div>
-   <h3>Document Formatting</h3>
-   <p>ලස්සනට හා පිළිවෙළට Documents සකස් කිරීම.</p>
-  </div>
-
-  <div class="service">
-   <div class="emoji">📊</div>
-   <h3>MS Excel</h3>
-   <p>Excel Sheets සහ Data Entry.</p>
-  </div>
-
-  <div class="service">
-   <div class="emoji">🎨</div>
-   <h3>Graphic Design</h3>
-   <p>Poster, Banner සහ Social Media Designs.</p>
-  </div>
-
-  <div class="service">
-   <div class="emoji">📑</div>
-   <h3>PDF Services</h3>
-   <p>PDF Documents සකස් කිරීම.</p>
-  </div>
-
-  <div class="service">
-   <div class="emoji">🌐</div>
-   <h3>Web Design</h3>
-   <p>ඔබට අවශ්‍ය සරල වෙබ් අඩවි නිර්මාණය.</p>
-  </div>
- </div>
-</section>
+<!-- ABOUT -->
 
 <section id="about">
- <div class="heading"><h2>About Us</h2></div>
+
+ <h2 class="heading">About Us</h2>
 
  <div class="about">
-  <img
-   src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80"
-   alt="Computer workspace">
 
-  <div>
-   <h2>Typing & Computer Services</h2>
-   <p>ඔබගේ කාර්යයන් පහසු කරමින් විශ්වාසදායක සහ ගුණාත්මක පරිගණක සේවාවන් ලබාදීම අපගේ අරමුණයි.</p>
-   <p>ඔබගේ අවශ්‍යතාවයට ගැළපෙන සේවාවක් ලබාගැනීමට අදම අප හා සම්බන්ධ වන්න.</p>
-  </div>
+  <p>
+   අපගේ Typing & Computer Services වෙබ් අඩවියට
+   ඔබව සාදරයෙන් පිළිගනිමු.
+
+   Sinhala සහ English Typing, Document Design
+   සහ Graphic Design වැනි සේවාවන් පහසුවෙන්
+   ලබාදීම අපගේ අරමුණයි.
+  </p>
+
  </div>
+
 </section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+ <h2 class="heading">Our Services</h2>
+
+ <div class="services">
+
+  <div class="service-card">
+   <div class="emoji">⌨️</div>
+   <h3>Sinhala Typing</h3>
+   <p>සිංහල ලිපි සහ ලේඛන ටයිප් කිරීම.</p>
+  </div>
+
+  <div class="service-card">
+   <div class="emoji">💻</div>
+   <h3>English Typing</h3>
+   <p>English Documents සහ Letters ටයිප් කිරීම.</p>
+  </div>
+
+  <div class="service-card">
+   <div class="emoji">📄</div>
+   <h3>Document Design</h3>
+   <p>ලස්සන සහ පිළිවෙළ ලේඛන නිර්මාණය.</p>
+  </div>
+
+  <div class="service-card">
+   <div class="emoji">🎨</div>
+   <h3>Graphic Design</h3>
+   <p>Posters සහ Social Media Designs.</p>
+  </div>
+
+  <div class="service-card">
+   <div class="emoji">🖥️</div>
+   <h3>Computer Services</h3>
+   <p>පරිගණක ආශ්‍රිත මූලික සේවාවන්.</p>
+  </div>
+
+  <div class="service-card">
+   <div class="emoji">📑</div>
+   <h3>PDF Services</h3>
+   <p>PDF ලේඛන සැකසීම සහ පිළිවෙළ කිරීම.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- GALLERY -->
 
 <section id="gallery">
- <div class="heading">
-  <h2>Our Gallery</h2>
-  <p>අපගේ නිර්මාණ සහ සේවාවන්</p>
- </div>
+
+ <h2 class="heading">Our Gallery</h2>
 
  <div class="gallery">
-  <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Laptop">
-  <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=700&q=80" alt="Writing">
-  <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=700&q=80" alt="Graphic design">
-  <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="Web design">
-  <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80" alt="Computer work">
-  <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Workspace">
+
+  <img
+  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+  alt="Computer workspace">
+
+  <img
+  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
+  alt="Laptop workspace">
+
+  <img
+  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"
+  alt="Writing desk">
+
+  <img
+  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700"
+  alt="Professional workspace">
+
  </div>
+
 </section>
 
-<section>
- <div class="heading"><h2>Why Choose Us?</h2></div>
+<!-- CONTACT -->
 
- <div class="why-grid">
-  <div class="why-card">
-   <h3>⭐ Quality</h3>
-   <p>ගුණාත්මක සේවාවක් ලබාදීම.</p>
-  </div>
-  <div class="why-card">
-   <h3>💙 Trust</h3>
-   <p>විශ්වාසදායක සේවාවක්.</p>
-  </div>
-  <div class="why-card">
-   <h3>⚡ Fast</h3>
-   <p>කාර්යක්ෂම සේවාවක්.</p>
-  </div>
+<section id="contact">
+
+ <div class="contact">
+
+  <h2 class="heading">Contact Us</h2>
+
+  <p>
+   අපගේ සේවාවන් ලබාගැනීමට අදම
+   Email හරහා අප හා සම්බන්ධ වන්න.
+  </p>
+
+  <a class="btn"
+  href="mailto:YOUR_EMAIL@gmail.com?subject=Service%20Inquiry">
+
+   ✉ Contact via Email
+
+  </a>
+
  </div>
+
 </section>
 
-<section class="contact" id="contact">
- <h2>LET'S CONNECT</h2>
- <h2 style="font-size:34px">Let's Work Together.</h2>
- <p style="margin-top:20px;line-height:1.8">
-  ඔබගේ අවශ්‍යතාවය අපට දන්වන්න.<br>
-  අදම අප හා සම්බන්ධ වන්න.
- </p>
- <a class="btn" href="https://wa.me/94705834105" target="_blank">
-  WhatsApp Us →
- </a>
-</section>
+<!-- FOOTER -->
 
 <footer>
- <strong>Typing & Computer Services</strong><br>
- Your Work... Our Service...<br>
- © 2026 All Rights Reserved.<br>
- 🎄 Merry Christmas & Happy New Year! 🎄
+
+ <p>© 2026 Typing & Computer Services</p>
+
+ <p>Designed with ❤️ by ADIP</p>
+
+ <p>Thank You For Visiting Our Website!</p>
+
 </footer>
 
+<!-- FLOATING EMAIL BUTTON -->
+
+<a class="email-button"
+href="mailto:YOUR_EMAIL@gmail.com?subject=Service%20Inquiry">
+
+ ✉ Email Us
+
+</a>
+
+<!-- SNOW ANIMATION -->
+
 <script>
-const canvas = document.getElementById("snow");
-const ctx = canvas.getContext("2d");
 
-let flakes = [];
+for(let i=0;i<45;i++){
 
-function resizeSnow() {
- canvas.width = window.innerWidth;
- canvas.height = window.innerHeight;
+ let snow=document.createElement("div");
+
+ snow.className="snow";
+ snow.innerHTML="❄";
+
+ snow.style.left=Math.random()*100+"vw";
+
+ snow.style.fontSize=
+ (10+Math.random()*15)+"px";
+
+ snow.style.animationDuration=
+ (5+Math.random()*8)+"s";
+
+ snow.style.animationDelay=
+ Math.random()*5+"s";
+
+ document.body.appendChild(snow);
+
 }
 
-window.addEventListener("resize", resizeSnow);
-resizeSnow();
-
-for (let i = 0; i < 100; i++) {
- flakes.push({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  r: Math.random() * 3 + 1,
-  speed: Math.random() * 1.5 + 0.5,
-  drift: Math.random() * 1.2 - 0.6
- });
-}
-
-function snow() {
- ctx.clearRect(0, 0, canvas.width, canvas.height);
- ctx.fillStyle = "rgba(220,245,255,0.85)";
- ctx.shadowBlur = 8;
- ctx.shadowColor = "#bdeaff";
-
- flakes.forEach(function(f) {
-  ctx.beginPath();
-  ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-  ctx.fill();
-
-  f.y += f.speed;
-  f.x += f.drift;
-
-  if (f.y > canvas.height) {
-   f.y = 0;
-   f.x = Math.random() * canvas.width;
-  }
-
-  if (f.x > canvas.width) f.x = 0;
-  if (f.x < 0) f.x = canvas.width;
- });
-
- requestAnimationFrame(snow);
-}
-
-snow();
 </script>
 
 </body>
-    </html>
-                       
+ </html>
+   
