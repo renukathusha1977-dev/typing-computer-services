@@ -23,8 +23,10 @@ body{
  overflow-x:hidden;
 }
 
+/* HEADER */
+
 header{
- background:rgba(4,17,34,.96);
+ background:rgba(4,17,34,.97);
  padding:20px 6%;
  display:flex;
  justify-content:space-between;
@@ -51,6 +53,7 @@ nav a{
  color:white;
  text-decoration:none;
  font-size:14px;
+ transition:.3s;
 }
 
 nav a:hover{
@@ -69,13 +72,14 @@ nav a:hover{
 
  background:
  linear-gradient(
- rgba(2,12,27,.72),
+ rgba(2,12,27,.70),
  rgba(2,12,27,.85)
  ),
  url("https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1920");
 
  background-size:cover;
  background-position:center;
+ background-repeat:no-repeat;
 }
 
 .hero h1{
@@ -225,6 +229,67 @@ section{
  border-color:#38cfff;
 }
 
+/* REPAIR FORM */
+
+.repair-form{
+ max-width:650px;
+ margin:auto;
+ background:#102943;
+ padding:30px;
+ border-radius:20px;
+ border:1px solid #38cfff;
+ box-shadow:0 10px 35px #0004;
+}
+
+.repair-form label{
+ display:block;
+ margin-top:14px;
+ color:#bdeeff;
+}
+
+.repair-form input,
+.repair-form select,
+.repair-form textarea{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #28648a;
+ border-radius:10px;
+ background:#071525;
+ color:white;
+ font-size:15px;
+}
+
+.repair-form textarea{
+ min-height:120px;
+ resize:vertical;
+}
+
+.repair-form button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:30px;
+ background:#19bce8;
+ color:#061525;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:15px;
+ transition:.3s;
+}
+
+.repair-form button:hover{
+ background:white;
+}
+
+.form-note{
+ color:#a9c6db;
+ font-size:13px;
+ line-height:1.7;
+ margin-top:15px;
+}
+
 /* CONTACT */
 
 .contact{
@@ -243,7 +308,18 @@ section{
 
 .share-area{
  text-align:center;
- padding:30px 10px;
+ padding:35px 10px;
+}
+
+.share-btn{
+ background:linear-gradient(135deg,#19bce8,#537cff);
+ color:white;
+ padding:16px 30px;
+ border:0;
+ border-radius:30px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
 /* FOOTER */
@@ -276,19 +352,29 @@ footer{
 /* MOBILE */
 
 @media(max-width:600px){
+
  header{
   flex-direction:column;
   gap:16px;
  }
+
  nav{
   justify-content:center;
+  gap:12px;
  }
+
  section{
   padding:55px 5%;
  }
+
  .hero{
   min-height:520px;
  }
+
+ .repair-form{
+  padding:20px;
+ }
+
 }
 </style>
 </head>
@@ -305,6 +391,7 @@ footer{
   <a href="#home">Home</a>
   <a href="#about">About</a>
   <a href="#services">Services</a>
+  <a href="#repair">Repair Request</a>
   <a href="#gallery">Gallery</a>
   <a href="#contact">Contact</a>
  </nav>
@@ -440,6 +527,77 @@ footer{
 
 </section>
 
+<!-- REPAIR REQUEST -->
+
+<section id="repair">
+
+ <h2 class="heading">Online Repair Request</h2>
+
+ <div class="repair-form">
+
+  <form onsubmit="sendRepairRequest(event)">
+
+   <label for="customerName">Your Name</label>
+
+   <input
+   type="text"
+   id="customerName"
+   placeholder="Enter your name"
+   required>
+
+   <label for="customerEmail">Your Email</label>
+
+   <input
+   type="email"
+   id="customerEmail"
+   placeholder="Enter your email"
+   required>
+
+   <label for="computerType">Computer Type</label>
+
+   <select id="computerType" required>
+    <option value="">Select Computer Type</option>
+    <option>Desktop Computer</option>
+    <option>Laptop</option>
+    <option>Gaming PC</option>
+    <option>Other</option>
+   </select>
+
+   <label for="problem">Select Problem</label>
+
+   <select id="problem" required>
+    <option value="">Select Problem</option>
+    <option>Computer Not Starting</option>
+    <option>Windows Problem</option>
+    <option>Slow Computer</option>
+    <option>SSD / RAM Problem</option>
+    <option>Hardware Problem</option>
+    <option>Computer Cleaning</option>
+    <option>Other Problem</option>
+   </select>
+
+   <label for="details">Problem Details</label>
+
+   <textarea
+   id="details"
+   placeholder="Describe your computer problem..."
+   required></textarea>
+
+   <button type="submit">
+    Submit Repair Request ✉
+   </button>
+
+   <p class="form-note">
+    Submit කළ පසු ඔබගේ Email App එක විවෘත වේ.
+    Request එක යැවීමට Email App එකෙන් Send කරන්න.
+   </p>
+
+  </form>
+
+ </div>
+
+</section>
+
 <!-- GALLERY -->
 
 <section id="gallery">
@@ -494,7 +652,7 @@ footer{
 
 <div class="share-area">
 
- <button class="btn" onclick="shareWebsite()">
+ <button class="share-btn" onclick="shareWebsite()">
   🔗 Share Our Website
  </button>
 
@@ -512,9 +670,11 @@ footer{
 
 </footer>
 
-<!-- SNOW ANIMATION -->
+<!-- JAVASCRIPT -->
 
 <script>
+
+// SNOW ANIMATION
 
 for(let i=0;i<40;i++){
 
@@ -538,7 +698,36 @@ for(let i=0;i<40;i++){
 
 }
 
-// WEBSITE SHARE
+// REPAIR REQUEST EMAIL
+
+function sendRepairRequest(event){
+
+ event.preventDefault();
+
+ const name=document.getElementById("customerName").value;
+ const email=document.getElementById("customerEmail").value;
+ const computer=document.getElementById("computerType").value;
+ const problem=document.getElementById("problem").value;
+ const details=document.getElementById("details").value;
+
+ const subject=encodeURIComponent(
+  "New Computer Repair Request - Adipa Services"
+ );
+
+ const body=encodeURIComponent(
+  "Customer Name: "+name+
+  "\nCustomer Email: "+email+
+  "\nComputer Type: "+computer+
+  "\nProblem: "+problem+
+  "\nDetails: "+details
+ );
+
+ window.location.href=
+ "mailto:YOUR_EMAIL@gmail.com?subject="+subject+"&body="+body;
+
+}
+
+// SHARE WEBSITE
 
 async function shareWebsite(){
 
@@ -559,10 +748,15 @@ async function shareWebsite(){
  }else{
 
   try{
+
    await navigator.clipboard.writeText(window.location.href);
+
    alert("Website Link Copied!");
+
   }catch(error){
-   alert("Website: "+window.location.href);
+
+   alert("Website Link: "+window.location.href);
+
   }
 
  }
@@ -573,4 +767,4 @@ async function shareWebsite(){
 
 </body>
  </html>
-                         
+ 
