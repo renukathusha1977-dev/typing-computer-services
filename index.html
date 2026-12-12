@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07172e">
+<meta name="theme-color" content="#071525">
 
-<title>Typing & Computer Services</title>
+<title>Adipa Services | Computer Repairing</title>
 
 <style>
 *{
@@ -18,47 +18,49 @@
 
 body{
  font-family:Arial,sans-serif;
- background:#07172e;
+ background:#071525;
  color:white;
  overflow-x:hidden;
 }
 
-/* HEADER */
-
 header{
- background:rgba(5,18,38,.96);
- padding:20px 7%;
+ background:rgba(4,17,34,.96);
+ padding:20px 6%;
  display:flex;
  justify-content:space-between;
  align-items:center;
  position:sticky;
  top:0;
  z-index:100;
- border-bottom:1px solid #24618a;
+ border-bottom:1px solid #17628a;
 }
 
 .logo{
- font-size:21px;
+ font-size:23px;
  font-weight:bold;
- color:#64d9ff;
+ color:#38cfff;
+}
+
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ gap:16px;
 }
 
 nav a{
  color:white;
  text-decoration:none;
- margin-left:16px;
  font-size:14px;
- transition:.3s;
 }
 
 nav a:hover{
- color:#64d9ff;
+ color:#38cfff;
 }
 
-/* HERO BACKGROUND */
+/* HERO */
 
 .hero{
- min-height:620px;
+ min-height:650px;
  display:flex;
  align-items:center;
  justify-content:center;
@@ -67,52 +69,50 @@ nav a:hover{
 
  background:
  linear-gradient(
- rgba(3,12,28,.65),
- rgba(3,12,28,.82)
+ rgba(2,12,27,.72),
+ rgba(2,12,27,.85)
  ),
- url("https://images.unsplash.com/photo-1593640408182-31c70c8268f5?w=1920");
+ url("https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=1920");
 
  background-size:cover;
  background-position:center;
- background-repeat:no-repeat;
 }
 
 .hero h1{
- font-size:clamp(32px,6vw,58px);
+ font-size:clamp(35px,6vw,62px);
  margin-bottom:20px;
- text-shadow:0 3px 15px #000;
 }
 
 .hero h1 span{
- color:#64d9ff;
+ color:#38cfff;
 }
 
 .hero p{
- font-size:18px;
- line-height:1.8;
  max-width:700px;
  margin:auto;
- color:#e3f5ff;
+ line-height:1.9;
+ color:#e0efff;
+ font-size:17px;
 }
-
-/* BUTTON */
 
 .btn{
  display:inline-block;
- background:#21c5e9;
- color:#06182b;
- padding:14px 28px;
+ background:#19bce8;
+ color:#061525;
+ padding:15px 30px;
  border-radius:30px;
  text-decoration:none;
  font-weight:bold;
  margin-top:25px;
  transition:.3s;
+ border:none;
+ cursor:pointer;
+ font-size:15px;
 }
 
 .btn:hover{
  background:white;
  transform:translateY(-5px);
- box-shadow:0 5px 25px #21c5e977;
 }
 
 /* SECTIONS */
@@ -123,8 +123,8 @@ section{
 
 .heading{
  text-align:center;
+ color:#38cfff;
  font-size:34px;
- color:#64d9ff;
  margin-bottom:40px;
 }
 
@@ -135,7 +135,7 @@ section{
  margin:auto;
  text-align:center;
  line-height:2;
- color:#d8e9f5;
+ color:#d5e7f5;
  font-size:17px;
 }
 
@@ -144,44 +144,70 @@ section{
 .services{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:24px;
+ gap:22px;
 }
 
 .service-card{
- background:linear-gradient(145deg,#102d4c,#091c34);
- border:1px solid #245276;
- padding:35px 22px;
+ background:linear-gradient(145deg,#12304d,#0a1c32);
+ border:1px solid #20577b;
+ padding:30px 20px;
+ border-radius:18px;
  text-align:center;
- border-radius:20px;
- transition:.4s;
+ transition:.3s;
 }
 
 .service-card:hover{
- transform:translateY(-10px);
- border-color:#64d9ff;
- box-shadow:0 10px 30px #00bfff25;
+ transform:translateY(-8px);
+ border-color:#38cfff;
+ box-shadow:0 8px 25px #00bfff22;
 }
 
-.emoji{
- font-size:45px;
- margin-bottom:20px;
+.icon{
+ font-size:43px;
+ margin-bottom:18px;
 }
 
 .service-card h3{
- color:#64d9ff;
- margin-bottom:15px;
+ color:#38cfff;
+ margin-bottom:12px;
 }
 
 .service-card p{
- color:#d0e1ed;
+ color:#c9ddeb;
  line-height:1.8;
+}
+
+/* WHY US */
+
+.features{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:20px;
+ text-align:center;
+}
+
+.feature{
+ background:#102943;
+ padding:25px;
+ border-radius:16px;
+ border:1px solid #20577b;
+}
+
+.feature h3{
+ color:#38cfff;
+ margin:12px 0;
+}
+
+.feature p{
+ color:#d0e0ee;
+ line-height:1.7;
 }
 
 /* GALLERY */
 
 .gallery{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
  gap:20px;
 }
 
@@ -189,54 +215,45 @@ section{
  width:100%;
  height:230px;
  object-fit:cover;
- border-radius:18px;
- border:2px solid #245276;
- transition:.4s;
+ border-radius:16px;
+ border:2px solid #20577b;
+ transition:.3s;
 }
 
 .gallery img:hover{
  transform:scale(1.04);
- border-color:#64d9ff;
+ border-color:#38cfff;
 }
 
 /* CONTACT */
 
 .contact{
- text-align:center;
- background:linear-gradient(120deg,#102e50,#075b79);
- border-radius:25px;
+ background:linear-gradient(120deg,#102f50,#075878);
  padding:50px 20px;
+ border-radius:25px;
+ text-align:center;
 }
 
 .contact p{
  line-height:2;
- color:#e2f5ff;
+ color:#e0efff;
+}
+
+/* SHARE */
+
+.share-area{
+ text-align:center;
+ padding:30px 10px;
 }
 
 /* FOOTER */
 
 footer{
- background:#030d1c;
+ background:#030c19;
  text-align:center;
  padding:30px 10px;
- color:#a8c7dd;
+ color:#a9c6db;
  line-height:2;
-}
-
-/* EMAIL FLOATING BUTTON */
-
-.email-button{
- position:fixed;
- bottom:22px;
- right:20px;
- background:#21c5e9;
- color:#06182b;
- padding:15px 20px;
- border-radius:40px;
- text-decoration:none;
- font-weight:bold;
- z-index:200;
- box-shadow:0 4px 20px #0008;
 }
 
 /* SNOW */
@@ -248,7 +265,6 @@ footer{
  pointer-events:none;
  z-index:150;
  animation:fall linear infinite;
- text-shadow:0 0 8px white;
 }
 
 @keyframes fall{
@@ -260,32 +276,19 @@ footer{
 /* MOBILE */
 
 @media(max-width:600px){
-
  header{
   flex-direction:column;
-  gap:15px;
+  gap:16px;
  }
-
  nav{
-  display:flex;
-  flex-wrap:wrap;
   justify-content:center;
-  gap:12px;
  }
-
- nav a{
-  margin:0;
- }
-
  section{
   padding:55px 5%;
  }
-
  .hero{
-  min-height:500px;
-  background-position:center;
+  min-height:520px;
  }
-
 }
 </style>
 </head>
@@ -296,9 +299,7 @@ footer{
 
 <header>
 
- <div class="logo">
-  ✦ ADIP SERVICES
- </div>
+ <div class="logo">✦ ADIPA SERVICES</div>
 
  <nav>
   <a href="#home">Home</a>
@@ -317,19 +318,20 @@ footer{
  <div>
 
   <h1>
-   Welcome to<br>
-   <span>Typing & Computer Services</span>
+   COMPUTER<br>
+   <span>REPAIRING SERVICE</span>
   </h1>
 
   <p>
-   ඔබගේ සියලුම Typing සහ Computer සේවාවන්
-   පහසුවෙන් සහ විශ්වාසයෙන් ලබාගන්න.
-   අපගේ සේවාවන් සමඟ ඔබගේ වැඩ කටයුතු
-   වඩාත් පහසු කරගන්න.
+   ඔබගේ පරිගණක ගැටලු සඳහා විශ්වාසදායක
+   සහ පහසු සේවාවක් ලබාගන්න.
+   Desktop Computer Troubleshooting,
+   Hardware Upgrades සහ Maintenance
+   සේවාවන් සඳහා අප හා සම්බන්ධ වන්න.
   </p>
 
   <a href="#services" class="btn">
-   Explore Services ✦
+   Explore Our Services
   </a>
 
  </div>
@@ -340,17 +342,20 @@ footer{
 
 <section id="about">
 
- <h2 class="heading">About Us</h2>
+ <h2 class="heading">About Adipa Services</h2>
 
  <div class="about">
 
   <p>
-   අපගේ Typing & Computer Services වෙබ් අඩවියට
-   ඔබව සාදරයෙන් පිළිගනිමු.
+   Adipa Services වෙත ඔබව සාදරයෙන් පිළිගනිමු.
 
-   Sinhala සහ English Typing, Document Design
-   සහ Graphic Design වැනි සේවාවන් පහසුවෙන්
+   පරිගණක ආශ්‍රිත ගැටලු හඳුනාගැනීම,
+   Hardware Upgrades, Windows Installation
+   සහ Computer Maintenance වැනි සේවාවන්
    ලබාදීම අපගේ අරමුණයි.
+
+   ඔබගේ පරිගණකය වඩාත් හොඳින් පවත්වාගෙන
+   යාමට අප සමඟ සම්බන්ධ වන්න.
   </p>
 
  </div>
@@ -361,44 +366,74 @@ footer{
 
 <section id="services">
 
- <h2 class="heading">Our Services</h2>
+ <h2 class="heading">Our Repairing Services</h2>
 
  <div class="services">
 
   <div class="service-card">
-   <div class="emoji">⌨️</div>
-   <h3>Sinhala Typing</h3>
-   <p>සිංහල ලිපි සහ ලේඛන ටයිප් කිරීම.</p>
+   <div class="icon">💻</div>
+   <h3>Computer Repairing</h3>
+   <p>පරිගණක ගැටලු හඳුනාගැනීම සහ අලුත්වැඩියා සේවා.</p>
   </div>
 
   <div class="service-card">
-   <div class="emoji">💻</div>
-   <h3>English Typing</h3>
-   <p>English Documents සහ Letters ටයිප් කිරීම.</p>
+   <div class="icon">⚙️</div>
+   <h3>Hardware Upgrades</h3>
+   <p>අවශ්‍ය Hardware කොටස් Upgrade කිරීම.</p>
   </div>
 
   <div class="service-card">
-   <div class="emoji">📄</div>
-   <h3>Document Design</h3>
-   <p>ලස්සන සහ පිළිවෙළ ලේඛන නිර්මාණය.</p>
+   <div class="icon">💾</div>
+   <h3>SSD & RAM</h3>
+   <p>SSD සහ RAM සවිකිරීම හා Upgrade කිරීම.</p>
   </div>
 
   <div class="service-card">
-   <div class="emoji">🎨</div>
-   <h3>Graphic Design</h3>
-   <p>Posters සහ Social Media Designs.</p>
+   <div class="icon">🪟</div>
+   <h3>Windows Installation</h3>
+   <p>Windows Installation සහ මෘදුකාංග සැකසීම.</p>
   </div>
 
   <div class="service-card">
-   <div class="emoji">🖥️</div>
-   <h3>Computer Services</h3>
-   <p>පරිගණක ආශ්‍රිත මූලික සේවාවන්.</p>
+   <div class="icon">🧹</div>
+   <h3>Computer Cleaning</h3>
+   <p>පරිගණක පිරිසිදු කිරීම සහ නඩත්තු කිරීම.</p>
   </div>
 
   <div class="service-card">
-   <div class="emoji">📑</div>
-   <h3>PDF Services</h3>
-   <p>PDF ලේඛන සැකසීම සහ පිළිවෙළ කිරීම.</p>
+   <div class="icon">🔍</div>
+   <h3>PC Troubleshooting</h3>
+   <p>පරිගණකයේ දෝෂ හඳුනාගැනීම සහ විසඳුම් සෙවීම.</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section>
+
+ <h2 class="heading">Why Choose Us?</h2>
+
+ <div class="features">
+
+  <div class="feature">
+   <div class="icon">🛠️</div>
+   <h3>Quality Service</h3>
+   <p>ගුණාත්මක සේවාවක් ලබාදීමට කැපවීම.</p>
+  </div>
+
+  <div class="feature">
+   <div class="icon">⚡</div>
+   <h3>Fast Support</h3>
+   <p>පාරිභෝගික ගැටලු සඳහා ඉක්මන් ප්‍රතිචාර.</p>
+  </div>
+
+  <div class="feature">
+   <div class="icon">💙</div>
+   <h3>Friendly Service</h3>
+   <p>සුහදශීලී පාරිභෝගික සේවාව.</p>
   </div>
 
  </div>
@@ -409,25 +444,25 @@ footer{
 
 <section id="gallery">
 
- <h2 class="heading">Our Gallery</h2>
+ <h2 class="heading">Repairing Gallery</h2>
 
  <div class="gallery">
 
   <img
-  src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
-  alt="Computer workspace">
+  src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=700"
+  alt="Computer repair">
 
   <img
-  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700"
-  alt="Laptop workspace">
+  src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=700"
+  alt="Computer hardware">
 
   <img
-  src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700"
-  alt="Writing desk">
+  src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700"
+  alt="Electronics">
 
   <img
-  src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=700"
-  alt="Professional workspace">
+  src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=700"
+  alt="Computer components">
 
  </div>
 
@@ -439,50 +474,49 @@ footer{
 
  <div class="contact">
 
-  <h2 class="heading">Contact Us</h2>
+  <h2 class="heading">Contact Adipa Services</h2>
 
   <p>
-   අපගේ සේවාවන් ලබාගැනීමට අදම
-   Email හරහා අප හා සම්බන්ධ වන්න.
+   ඔබගේ Computer Repairing අවශ්‍යතා සඳහා
+   අදම අප හා සම්බන්ධ වන්න.
   </p>
 
   <a class="btn"
-  href="mailto:YOUR_EMAIL@gmail.com?subject=Service%20Inquiry">
-
+  href="mailto:YOUR_EMAIL@gmail.com?subject=Computer%20Repair%20Inquiry">
    ✉ Contact via Email
-
   </a>
 
  </div>
 
 </section>
 
+<!-- SHARE WEBSITE -->
+
+<div class="share-area">
+
+ <button class="btn" onclick="shareWebsite()">
+  🔗 Share Our Website
+ </button>
+
+</div>
+
 <!-- FOOTER -->
 
 <footer>
 
- <p>© 2026 Typing & Computer Services</p>
+ <p>© 2026 Adipa Services</p>
 
- <p>Designed with ❤️ by ADIP</p>
+ <p>Computer Repairing & Maintenance</p>
 
- <p>Thank You For Visiting Our Website!</p>
+ <p>Designed with ❤️ by Adipa Services</p>
 
 </footer>
-
-<!-- FLOATING EMAIL BUTTON -->
-
-<a class="email-button"
-href="mailto:YOUR_EMAIL@gmail.com?subject=Service%20Inquiry">
-
- ✉ Email Us
-
-</a>
 
 <!-- SNOW ANIMATION -->
 
 <script>
 
-for(let i=0;i<45;i++){
+for(let i=0;i<40;i++){
 
  let snow=document.createElement("div");
 
@@ -504,8 +538,39 @@ for(let i=0;i<45;i++){
 
 }
 
+// WEBSITE SHARE
+
+async function shareWebsite(){
+
+ const data={
+  title:"Adipa Services",
+  text:"Adipa Services - Computer Repairing Service",
+  url:window.location.href
+ };
+
+ if(navigator.share){
+
+  try{
+   await navigator.share(data);
+  }catch(error){
+   console.log("Share cancelled");
+  }
+
+ }else{
+
+  try{
+   await navigator.clipboard.writeText(window.location.href);
+   alert("Website Link Copied!");
+  }catch(error){
+   alert("Website: "+window.location.href);
+  }
+
+ }
+
+}
+
 </script>
 
 </body>
  </html>
-   
+                         
