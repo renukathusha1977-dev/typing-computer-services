@@ -1,209 +1,472 @@
+
 <!DOCTYPE html>
 <html lang="si">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b19">
+<meta name="theme-color" content="#071a35">
+<meta name="description" content="Typing & Computer Services - Professional Digital Services">
+
 <title>Typing & Computer Services</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 html{scroll-behavior:smooth}
+
 body{
- font-family:'Noto Sans Sinhala',sans-serif;
- background:#050b19;color:white;
- overflow-x:hidden;
+font-family:'Inter','Noto Sans Sinhala',sans-serif;
+background:#f5f9fd;
+color:#172b45;
+line-height:1.7;
+overflow-x:hidden;
 }
+
+a{text-decoration:none}
+
+.container{
+width:90%;
+max-width:1150px;
+margin:auto;
+}
+
+/* SNOW ANIMATION */
+
 #snow{
- position:fixed;inset:0;
- width:100%;height:100%;
- pointer-events:none;z-index:99;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:999;
 }
+
+/* HEADER */
+
 header{
- position:fixed;top:0;width:100%;
- z-index:100;padding:18px 7%;
- display:flex;justify-content:space-between;
- align-items:center;
- background:#071226e8;
- backdrop-filter:blur(18px);
- border-bottom:1px solid #29dfff25;
+position:sticky;
+top:0;
+z-index:100;
+background:#071a35;
+box-shadow:0 5px 25px #00152b30;
 }
-.logo{font:800 19px Poppins;color:white}
-.logo span{color:#24ddff}
-nav{display:flex;gap:20px}
-nav a{color:#c9d9ef;text-decoration:none;font-size:13px}
-nav a:hover{color:#28e3ff}
+
+.nav{
+min-height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.logo{
+font-size:19px;
+font-weight:800;
+color:white;
+}
+
+.logo span{color:#43d5f1}
+
+nav{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:#dceafa;
+font-size:13px;
+font-weight:600;
+transition:.3s;
+}
+
+nav a:hover{color:#43d5f1}
+
+.nav-btn{
+background:#29c5e2;
+color:#071a35;
+padding:9px 15px;
+border-radius:6px;
+font-weight:700;
+}
+
+/* HERO BACKGROUND */
+
 .hero{
- min-height:100vh;padding:140px 8% 80px;
- display:flex;align-items:center;
- justify-content:space-between;gap:40px;
- background:
- radial-gradient(ellipse at 75% 50%,#087ba52b,transparent 45%),
- linear-gradient(120deg,#050b19,#0a1a34);
+min-height:540px;
+position:relative;
+display:flex;
+align-items:center;
+color:white;
+background:
+linear-gradient(90deg,
+rgba(4,17,39,.96),
+rgba(4,25,54,.72),
+rgba(4,25,54,.32)),
+url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1800") center/cover no-repeat;
 }
-.hero-content{max-width:570px}
-.tag{color:#35e1ff;letter-spacing:3px;font:600 12px Poppins}
-.hero h1{font-size:clamp(37px,5vw,62px);line-height:1.5;margin:25px 0}
-.hero h1 span{color:#29dcff;text-shadow:0 0 30px #20cfff70}
-.hero p{color:#a9bad0;line-height:2;font-size:15px}
+
+.hero-content{
+padding:100px 0;
+max-width:650px;
+}
+
+.tag{
+color:#48d9f2;
+font-size:12px;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.hero h1{
+font-size:clamp(38px,6vw,65px);
+line-height:1.2;
+margin:20px 0;
+}
+
+.hero h1 span{color:#49d8f1}
+
+.hero p{
+color:#e0ebf8;
+max-width:560px;
+margin-bottom:28px;
+}
+
 .btn{
- display:inline-block;margin-top:28px;
- padding:14px 26px;border-radius:10px;
- background:linear-gradient(100deg,#16bde6,#42edff);
- color:#041222;text-decoration:none;font-weight:800;
- box-shadow:0 0 25px #20cfff45;transition:.3s;
+display:inline-block;
+padding:13px 24px;
+background:#2bc6e2;
+color:#071a35;
+border-radius:7px;
+font-weight:800;
+transition:.3s;
 }
-.btn:hover{transform:translateY(-5px)}
-.computer{width:350px;max-width:100%;animation:float 4s ease-in-out infinite}
-.monitor{
- background:linear-gradient(145deg,#1c4264,#07182d);
- padding:12px;border:2px solid #35dfff;
- border-radius:15px;box-shadow:0 0 35px #16cfff50;
- transform:perspective(900px) rotateY(-12deg);
-}
-.screen{
- height:220px;border-radius:7px;
- background:radial-gradient(circle,#126a91,#07172c 70%);
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;border:1px solid #30dfff60;
-}
-.screen .big{font-size:65px}
-.screen h3{font:700 16px Poppins;color:#3de4ff;margin-top:10px}
-.stand{width:75px;height:48px;margin:auto;background:#31536b}
-.base{width:150px;height:10px;margin:auto;background:#274c65;border-radius:50%}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
 
-section{padding:85px 8%}
-.heading{text-align:center;margin-bottom:45px}
-.heading small{color:#2cddff;letter-spacing:3px;font:600 12px Poppins}
-.heading h2{font-size:32px;margin-top:15px}
-.heading p{color:#91a8c3;margin-top:12px;line-height:2}
+.btn:hover{
+background:white;
+transform:translateY(-4px);
+}
+
+/* TRUST */
+
+.trust{
+background:#fff;
+padding:23px 0;
+}
+
+.trust-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+text-align:center;
+}
+
+.trust strong{
+color:#123c63;
+font-size:14px;
+}
+
+/* SECTION */
+
+section{padding:75px 0}
+
+.heading{
+text-align:center;
+margin-bottom:42px;
+}
+
+.heading small{
+color:#119cbe;
+font-weight:800;
+letter-spacing:2px;
+}
+
+.heading h2{
+font-size:34px;
+color:#0a2342;
+margin:7px 0;
+}
+
+.heading p{color:#718198}
+
+/* SERVICES */
+
 .services{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:22px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
 }
-.card{
- padding:28px;background:linear-gradient(145deg,#102440,#091528);
- border:1px solid #2bdfff27;border-radius:17px;
- transition:.35s;
+
+.service{
+background:white;
+padding:28px;
+border-radius:13px;
+border:1px solid #e3ebf3;
+transition:.3s;
 }
-.card:hover{
- transform:translateY(-9px);
- border-color:#2bdfff;
- box-shadow:0 0 25px #1ccfff20;
+
+.service:hover{
+transform:translateY(-7px);
+border-color:#35c7e3;
+box-shadow:0 15px 30px #102b4b15;
 }
+
 .icon{
- font-size:32px;width:65px;height:65px;
- display:grid;place-items:center;
- background:#16bfe51c;border-radius:15px;
- margin-bottom:20px;
+width:55px;
+height:55px;
+border-radius:12px;
+background:#e8f8fc;
+display:grid;
+place-items:center;
+font-size:28px;
+margin-bottom:15px;
 }
-.card h3{font-size:18px;margin-bottom:13px}
-.card p{font-size:13px;line-height:2;color:#9eb3cb}
-.about{
- display:grid;grid-template-columns:1fr 1fr;
- align-items:center;gap:40px;
- background:#09162a;
+
+.service h3{
+color:#10365c;
+font-size:18px;
 }
-.about-art{
- min-height:280px;border:1px solid #27dfff50;
- border-radius:22px;display:grid;place-items:center;
- font-size:100px;
- background:radial-gradient(circle,#135578,#071426);
- box-shadow:0 0 35px #15cfff15;
+
+.service p{
+color:#75849a;
+font-size:14px;
+margin-top:7px;
 }
-.about h2{font-size:30px;margin-bottom:20px}
-.about p{color:#9eb3cb;line-height:2;font-size:14px}
+
+/* ABOUT */
+
+.about{background:#eaf3fa}
+
+.about-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+align-items:center;
+}
+
+.about-image{
+min-height:300px;
+border-radius:16px;
+background:
+linear-gradient(#071a3555,#071a3599),
+url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900") center/cover;
+display:grid;
+place-items:center;
+color:white;
+font-size:70px;
+}
+
+.about-text h2{
+font-size:32px;
+color:#0a2342;
+margin:12px 0;
+}
+
+.about-text p{
+color:#64758b;
+margin-bottom:15px;
+}
+
+.point{
+color:#164c70;
+font-weight:600;
+margin:10px 0;
+}
+
+/* GALLERY */
+
+.gallery-section{background:white}
+
 .gallery{
- .gallery{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:22px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
 }
 
-.gallery-card{
- position:relative;
- height:240px;
- overflow:hidden;
- border-radius:18px;
- border:1px solid #25dcff55;
- background:#102440;
- box-shadow:0 8px 30px #0005;
- transition:.4s;
+.photo{
+position:relative;
+overflow:hidden;
+border-radius:13px;
+background:#dceaf4;
+aspect-ratio:4/3;
+cursor:pointer;
 }
 
-.gallery-card img{
- width:100%;
- height:100%;
- object-fit:cover;
- display:block;
- transition:transform .6s;
+.photo img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .5s;
 }
 
-.gallery-card:hover img{
- transform:scale(1.13);
+.photo:hover img{transform:scale(1.1)}
+
+.photo-caption{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+padding:35px 15px 13px;
+color:white;
+font-weight:700;
+background:linear-gradient(transparent,#071a35e8);
 }
 
-.gallery-card::after{
- content:"";
- position:absolute;
- inset:0;
- background:linear-gradient(
-  transparent 35%,
-  rgba(2,10,25,.95)
- );
+/* IMAGE VIEWER */
+
+#lightbox{
+position:fixed;
+inset:0;
+z-index:1001;
+background:#000e;
+display:none;
+align-items:center;
+justify-content:center;
+padding:20px;
 }
 
-.gallery-card h3{
- position:absolute;
- bottom:20px;
- left:18px;
- z-index:2;
- color:white;
- font-size:16px;
- text-shadow:0 2px 10px black;
+#lightbox img{
+max-width:95%;
+max-height:85vh;
+border-radius:12px;
+object-fit:contain;
 }
+
+#close{
+position:absolute;
+top:15px;
+right:25px;
+color:white;
+font-size:40px;
+cursor:pointer;
+background:none;
+border:0;
+}
+
+/* WHY US */
+
+.why{background:#eaf3fa}
+
+.why-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+}
+
+.why-card{
+background:white;
+padding:24px 12px;
+border-radius:12px;
+text-align:center;
+}
+
+.why-card div{font-size:30px}
+
+.why-card h3{
+font-size:15px;
+color:#123b63;
+margin-top:10px;
+}
+
+.why-card p{
+font-size:13px;
+color:#77869a;
+}
+
+/* CONTACT */
+
+.contact{
+background:linear-gradient(120deg,#071a35,#123f69);
+color:white;
+text-align:center;
+}
+
+.contact h2{
+font-size:35px;
+margin:12px 0;
+}
+
+.contact p{
+color:#d2e2f0;
+margin-bottom:25px;
+}
+
+/* FOOTER */
+
+footer{
+background:#041126;
+color:#afc2d8;
+padding:30px 0;
+text-align:center;
+font-size:13px;
+}
+
+footer strong{color:#43d5ef}
+
+/* MOBILE */
 
 @media(max-width:750px){
- .gallery{grid-template-columns:repeat(2,1fr)}
+
+.nav{
+justify-content:center;
+padding:15px 0;
+}
+
+nav{
+justify-content:center;
+gap:13px;
+}
+
+nav a{font-size:12px}
+
+.hero{
+min-height:500px;
+text-align:center;
+background-position:center;
+}
+
+.hero-content{
+padding:75px 0;
+}
+
+.hero p{
+margin-left:auto;
+margin-right:auto;
+}
+
+.services{
+grid-template-columns:repeat(2,1fr);
+}
+
+.gallery{
+grid-template-columns:repeat(2,1fr);
+}
+
+.about-grid{
+grid-template-columns:1fr;
+}
+
+.why-grid{
+grid-template-columns:repeat(2,1fr);
+}
 }
 
 @media(max-width:450px){
- .gallery{grid-template-columns:1fr}
-}
-}
-.gallery div:hover{transform:scale(1.04);box-shadow:0 0 25px #2bdfff25}
-.contact{
- text-align:center;
- background:radial-gradient(ellipse,#10466b,#071327 70%);
- border-top:1px solid #27dfff25;
-}
-.contact h2{font-size:32px;margin-bottom:15px}
-.contact p{color:#a7bdd5;line-height:2}
-footer{
- padding:25px;text-align:center;
- background:#030914;color:#8ca4be;font-size:12px;
- border-top:1px solid #27dfff20;
-}
-.whatsapp{
- position:fixed;right:20px;bottom:20px;
- width:57px;height:57px;border-radius:50%;
- background:#25d9f4;color:#06172b;
- display:grid;place-items:center;
- font-size:25px;text-decoration:none;
- z-index:101;box-shadow:0 0 25px #20cfff60;
-}
-@media(max-width:700px){
- header{padding:15px 5%;flex-wrap:wrap;gap:12px}
- nav{width:100%;gap:16px;overflow-x:auto}
- nav a{white-space:nowrap}
- .hero{flex-direction:column;text-align:center;padding-top:155px}
- .computer{width:280px}
- .screen{height:180px}
- .about{grid-template-columns:1fr}
- section{padding:65px 6%}
+
+.services{grid-template-columns:1fr}
+
+.gallery{gap:10px}
+
+.trust-grid{grid-template-columns:1fr}
+
+.heading h2{font-size:27px}
+
+.contact h2{font-size:28px}
+
+.photo-caption{font-size:12px}
 }
 </style>
 </head>
@@ -212,151 +475,352 @@ footer{
 
 <canvas id="snow"></canvas>
 
+<!-- HEADER -->
+
 <header>
- <div class="logo">Typing<span>&</span> Services</div>
- <nav>
-  <a href="#home">Home</a>
-  <a href="#services">Services</a>
-  <a href="#about">About</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#contact">Contact</a>
- </nav>
-</header>
+<div class="container nav">
 
-<div class="hero" id="home">
- <div class="hero-content">
-  <div class="tag">WELCOME TO OUR DIGITAL WORLD</div>
-  <h1>ඔබගේ වැඩකටයුතු<br><span>පහසු කරගන්න!</span></h1>
-  <p>
-   Sinhala & English Typing, Document Formatting,
-   Graphic Design සහ Computer Services
-   එකම ස්ථානයකින් ලබාගන්න.
-  </p>
-  <a href="#services" class="btn">අපගේ සේවාවන් බලන්න →</a>
- </div>
-
- <div class="computer">
-  <div class="monitor">
-   <div class="screen">
-    <div class="big">💻</div>
-    <h3>ADIP DIGITAL</h3>
-   </div>
-  </div>
-  <div class="stand"></div>
-  <div class="base"></div>
- </div>
+<div class="logo">
+Typing <span>&</span> Computer Services
 </div>
 
-<section id="services">
- <div class="heading">
-  <small>WHAT WE DO</small>
-  <h2>අපගේ සේවාවන්</h2>
-  <p>ඔබට අවශ්‍ය සියලුම Digital Services</p>
- </div>
+<nav>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
 
- <div class="services">
-  <div class="card"><div class="icon">⌨️</div><h3>Sinhala Typing</h3><p>සිංහල ලිපි සහ ලේඛන පරිගණකගත කිරීම.</p></div>
-  <div class="card"><div class="icon">📝</div><h3>English Typing</h3><p>English Documents සහ Typing Services.</p></div>
-  <div class="card"><div class="icon">📄</div><h3>Document Formatting</h3><p>Word Documents අලංකාරව සකස් කිරීම.</p></div>
-  <div class="card"><div class="icon">🎨</div><h3>Graphic Design</h3><p>Posters සහ Social Media Designs.</p></div>
-  <div class="card"><div class="icon">💻</div><h3>Computer Services</h3><p>විවිධ පරිගණක කටයුතු සඳහා සහාය.</p></div>
-  <div class="card"><div class="icon">📊</div><h3>Excel Services</h3><p>Excel Sheets සහ දත්ත සකස් කිරීම.</p></div>
- </div>
+<a class="nav-btn" href="#contact">Contact Us</a>
+
+</div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+<div class="container">
+
+<div class="hero-content">
+
+<div class="tag">PROFESSIONAL DIGITAL SERVICES</div>
+
+<h1>
+Your Work.<br>
+<span>Our Commitment.</span>
+</h1>
+
+<p>
+ඔබගේ සියලුම Sinhala / English Typing,
+Document Formatting සහ Graphic Design
+කටයුතු සඳහා විශ්වාසදායක සේවාවක්.
+</p>
+
+<a href="#services" class="btn">
+Explore Our Services →
+</a>
+
+</div>
+</div>
+</div>
+
+<!-- TRUST -->
+
+<div class="trust">
+<div class="container trust-grid">
+<strong>❄️ Beautiful Winter Design</strong>
+<strong>✓ Quality Focused Work</strong>
+<strong>⚡ Professional Service</strong>
+</div>
+</div>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container">
+
+<div class="heading">
+<small>WHAT WE OFFER</small>
+<h2>Our Services</h2>
+<p>ඔබගේ අවශ්‍යතාවයට ගැළපෙන සේවාවන්</p>
+</div>
+
+<div class="services">
+
+<div class="service">
+<div class="icon">⌨️</div>
+<h3>Typing Services</h3>
+<p>සිංහල සහ ඉංග්‍රීසි Typing සේවාවන්.</p>
+</div>
+
+<div class="service">
+<div class="icon">📄</div>
+<h3>Document Formatting</h3>
+<p>Word Documents සහ ලිපි ලේඛන සකස් කිරීම.</p>
+</div>
+
+<div class="service">
+<div class="icon">📊</div>
+<h3>MS Excel</h3>
+<p>Data Entry සහ Spreadsheet නිර්මාණය.</p>
+</div>
+
+<div class="service">
+<div class="icon">🎨</div>
+<h3>Graphic Design</h3>
+<p>Posters, Banners සහ Social Media Designs.</p>
+</div>
+
+<div class="service">
+<div class="icon">📑</div>
+<h3>PDF Services</h3>
+<p>PDF Documents සහ Formatting.</p>
+</div>
+
+<div class="service">
+<div class="icon">🌐</div>
+<h3>Web Design</h3>
+<p>Modern Website Design Solutions.</p>
+</div>
+
+</div>
+</div>
 </section>
+
+<!-- ABOUT -->
 
 <section class="about" id="about">
- <div class="about-art">🌐</div>
- <div>
-  <h2>අප ගැන</h2>
-  <p>
-   Typing & Computer Services වෙත සාදරයෙන් පිළිගනිමු.
-   ඔබගේ දෛනික Typing සහ Computer අවශ්‍යතා
-   පහසුවෙන් සපුරා ගැනීමට අපි කැපවී සිටිමු.
-   ගුණාත්මක සේවාවක් සහ විශ්වාසදායක සහායක්
-   ලබාදීම අපගේ අරමුණයි.
-  </p>
-  <a href="#contact" class="btn">අප හා සම්බන්ධ වන්න</a>
- </div>
+<div class="container about-grid">
+
+<div class="about-image">💻</div>
+
+<div class="about-text">
+
+<div class="tag">ABOUT OUR BUSINESS</div>
+
+<h2>Quality Work.<br>Professional Service.</h2>
+
+<p>
+Typing & Computer Services යනු ඔබගේ
+දෛනික පරිගණක සහ ලේඛන කටයුතු
+පහසු කරදීමට කැපවූ සේවාවකි.
+</p>
+
+<div class="point">✓ Professional Work</div>
+<div class="point">✓ Friendly Customer Support</div>
+<div class="point">✓ Quality Focused Service</div>
+
+</div>
+</div>
 </section>
 
-<section id="gallery">
- <div class="heading">
-  <small>OUR WORK</small>
-  <h2>අපගේ නිර්මාණ</h2>
-  <p>Explore Our Digital World</p>
- </div>
+<!-- GALLERY -->
 
- <div class="gallery">
+<section class="gallery-section" id="gallery">
+<div class="container">
 
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800" alt="Computer Services">
-   <h3>Computer Services</h3>
-  </div>
+<div class="heading">
+<small>OUR WORK & INSPIRATION</small>
+<h2>Our Gallery</h2>
+<p>අපගේ සේවාවන් සහ නිර්මාණ එකතුව</p>
+</div>
 
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800" alt="Typing Services">
-   <h3>Typing Services</h3>
-  </div>
+<div class="gallery">
 
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800" alt="Graphic Design">
-   <h3>Graphic Design</h3>
-  </div>
+<div class="photo" onclick="openPhoto(this)">
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900" alt="Computer Workspace" loading="lazy">
+<div class="photo-caption">Computer Workspace</div>
+</div>
 
-  <div class="gallery-card">
-   <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800" alt="Mobile Services">
-   <h3>Mobile Services</h3>
-  </div>
+<div class="photo" onclick="openPhoto(this)">
+<img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900" alt="Digital Work" loading="lazy">
+<div class="photo-caption">Digital Work</div>
+</div>
 
- </div>
+<div class="photo" onclick="openPhoto(this)">
+<img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" alt="Professional Office" loading="lazy">
+<div class="photo-caption">Professional Office</div>
+</div>
+
+<div class="photo" onclick="openPhoto(this)">
+<img src="https://images.unsplash.com/photo-1545235617-9465d2a55698?w=900" alt="Creative Design" loading="lazy">
+<div class="photo-caption">Creative Design</div>
+</div>
+
+<div class="photo" onclick="openPhoto(this)">
+<img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900" alt="Document Work" loading="lazy">
+<div class="photo-caption">Document Work</div>
+</div>
+
+<div class="photo" onclick="openPhoto(this)">
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=900" alt="Technology" loading="lazy">
+<div class="photo-caption">Technology & Ideas</div>
+</div>
+
+</div>
+</div>
 </section>
+
+<!-- IMAGE VIEWER -->
+
+<div id="lightbox" onclick="closePhoto()">
+<button id="close" aria-label="Close">&times;</button>
+<img id="largePhoto" src="" alt="Gallery Preview">
+</div>
+
+<!-- WHY US -->
+
+<section class="why">
+<div class="container">
+
+<div class="heading">
+<small>OUR COMMITMENT</small>
+<h2>Why Choose Us?</h2>
+<p>ඔබ වෙනුවෙන් අපගේ කැපවීම</p>
+</div>
+
+<div class="why-grid">
+
+<div class="why-card">
+<div>⚡</div>
+<h3>Fast Service</h3>
+<p>කාර්යක්ෂම සේවාව</p>
+</div>
+
+<div class="why-card">
+<div>✓</div>
+<h3>Quality Work</h3>
+<p>ගුණාත්මක නිමාව</p>
+</div>
+
+<div class="why-card">
+<div>🤝</div>
+<h3>Friendly Support</h3>
+<p>සුහදශීලී සහාය</p>
+</div>
+
+<div class="why-card">
+<div>★</div>
+<h3>Affordable</h3>
+<p>සාධාරණ මිල ගණන්</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
 
 <section class="contact" id="contact">
- <h2>අප හා සම්බන්ධ වන්න</h2>
- <p>ඔබගේ අවශ්‍යතාවය අපට දන්වන්න.</p>
- <a class="btn" id="whatsappLink" href="#">WhatsApp Message</a>
+<div class="container">
+
+<div class="tag">LET'S CONNECT</div>
+
+<h2>Let's Work Together.</h2>
+
+<p>
+ඔබගේ අවශ්‍යතාවය අපට දන්වන්න.
+අදම අප හා සම්බන්ධ වන්න.
+</p>
+
+<a class="btn"
+href="https://wa.me/94705834105"
+target="_blank">
+WhatsApp Us →
+</a>
+
+</div>
 </section>
 
+<!-- FOOTER -->
+
 <footer>
- <p>© 2026 Typing & Computer Services</p>
- <p>Designed with 💙</p>
+<div class="container">
+<strong>Typing & Computer Services</strong>
+<p>Your Work... Our Service...</p>
+<p>© 2026 All Rights Reserved.</p>
+</div>
 </footer>
 
-<a class="whatsapp" id="floatingWhatsApp" href="#" aria-label="WhatsApp">✉</a>
+<!-- JAVASCRIPT -->
 
 <script>
-// පැරණි WhatsApp අංකය මෙතැනට දාන්න
-const whatsappNumber = "947XXXXXXXX";
-const message = encodeURIComponent("Hello! I need your services.");
-const whatsappURL = "https://wa.me/" + whatsappNumber + "?text=" + message;
 
-document.getElementById("whatsappLink").href = whatsappURL;
-document.getElementById("floatingWhatsApp").href = whatsappURL;
+/* SNOW EFFECT */
 
-// Snowfall animation
-const canvas = document.getElementById("snow");
-const ctx = canvas.getContext("2d");
-let width,height,flakes=[];
+const canvas=document.getElementById("snow");
+const ctx=canvas.getContext("2d");
+
+let flakes=[];
+let width,height;
 
 function resize(){
- width=canvas.width=window.innerWidth;
- height=canvas.height=window.innerHeight;
+width=canvas.width=window.innerWidth;
+height=canvas.height=window.innerHeight;
 }
+
 window.addEventListener("resize",resize);
 resize();
 
-for(let i=0;i<100;i++){
- flakes.push({
-  x:Math.random()*width,
-  y:Math.random()*height,
-  r:Math.random()*3+1,
-  speed:Math.random()*1.5+.5,
-  drift:Math.random()*0.8-.4
- });
+for(let i=0;i<85;i++){
+flakes.push({
+x:Math.random()*width,
+y:Math.random()*height,
+r:Math.random()*2.5+1,
+speed:Math.random()*1.5+.5,
+wind:Math.random()-.5
+});
 }
 
 function snow(){
- ctx.clearRect(0,0,width,height);
+ctx.clearRect(0,0,width,height);
+ctx.fillStyle="rgba(255,255,255,.8)";
+ctx.beginPath();
+
+flakes.forEach(f=>{
+ctx.moveTo(f.x,f.y);
+ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+
+f.y+=f.speed;
+f.x+=f.wind;
+
+if(f.y>height){
+f.y=-5;
+f.x=Math.random()*width;
+}
+
+if(f.x>width)f.x=0;
+if(f.x<0)f.x=width;
+});
+
+ctx.fill();
+requestAnimationFrame(snow);
+}
+
+snow();
+
+/* GALLERY VIEWER */
+
+function openPhoto(element){
+const image=element.querySelector("img");
+document.getElementById("largePhoto").src=image.src;
+document.getElementById("lightbox").style.display="flex";
+}
+
+function closePhoto(){
+document.getElementById("lightbox").style.display="none";
+}
+
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape")closePhoto();
+});
+
+</script>
+
+</body>
+</html>
+0,0,width,height);
  ctx.fillStyle="rgba(220,245,255,.85)";
  ctx.beginPath();
 
